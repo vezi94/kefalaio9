@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Κεφάλαιο 9: Επιχειρηματικότητα με Καινοτομία και Εξωστρέφεια</title>
+    <style>
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #2ecc71;
+            --accent-color: #e67e22;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .page {
+            display: none;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            min-height: 600px;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid #eaeaea;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+        }
+        
+        .examples {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .examples h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .examples ul {
+            padding-left: 1.5rem;
+        }
+        
+        .examples li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #6c757d;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .step {
+            flex: 0 0 18%;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+        
+        .step-text {
+            font-size: 0.9rem;
+        }
+        
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .benefit-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .case-study {
+            background-color: #f0f7ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .case-study h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-box {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .entrepreneur-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .entrepreneur-type {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .risk-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .business-plan-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .plan-element {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                flex: 0 0 100%;
+                margin-bottom: 1.5rem;
+            }
+            
+            .risk-matrix {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Κεφάλαιο 9: Επιχειρηματικότητα με Καινοτομία και Εξωστρέφεια</h1>
+            <p class="subtitle">Μια εκτεταμένη διαδραστική ανασκόπηση της επιχειρηματικότητας στον τομέα των αγροδιατροφικών προϊόντων</p>
+        </header>
+        
+        <!-- Σελίδα 1: Εισαγωγή στην Επιχειρηματικότητα -->
+        <div class="page active" id="page1">
+            <h2>Σελίδα 1: Εισαγωγή στην Επιχειρηματικότητα</h2>
+            
+            <div class="intro">
+                <p>Η <strong>επιχειρηματικότητα</strong> αποτελεί τον κινητήρα της οικονομικής ανάπτυξης και της καινοτομίας. Στον τομέα των αγροδιατροφικών προϊόντων, η επιχειρηματικότητα παίζει καθοριστικό ρόλο στη δημιουργία αξίας, στην αξιοποίηση των τοπικών πόρων και στην προώθηση της βιωσιμότητας.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">των επιχειρήσεων στην ΕΕ είναι ΜΜΕ</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">25%</div>
+                        <div class="stat-label">αύξηση σε επιχειρηματικές ιδέες στον αγροδιατροφικό τομέα</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">60%</div>
+                        <div class="stat-label">των νέων επιχειρηματιών έχουν πανεπιστημιακή εκπαίδευση</div>
+                    </div>
+                </div>
+                
+                <h3>Ιστορική Ανάπτυξη της Επιχειρηματικότητας</h3>
+                <p>Η έννοια της επιχειρηματικότητας έχει εξελιχθεί σημαντικά από τον 18ο αιώνα. Ο Richard Cantillon (1755) ήταν ο πρώτος που όρισε τον επιχειρηματία ως "ατομικό που αναλαμβάνει κινδύνους". Στον 21ο αιώνα, η επιχειρηματικότητα συνδέεται με καινοτομία, δημιουργία αξίας και βιώσιμη ανάπτυξη.</p>
+                
+                <h3>Ο Ρόλος του Επιχειρηματία</h3>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <h4>Δημιουργός Αξίας</h4>
+                        <p>Ο επιχειρηματίας αναγνωρίζει ευκαιρίες και τις μετατρέπει σε οικονομική αξία μέσω καινοτομίας.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Υπεύθυνος Κινδύνου</h4>
+                        <p>Αναλαμβάνει υπολογισμένους κινδύνους για την επίτευξη επιχειρηματικών στόχων.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Οργανωτικός Παράγοντας</h4>
+                        <p>Συντονίζει τους συντελεστές παραγωγής (εργασία, κεφάλαιο, γη) για τη δημιουργία προϊόντων και υπηρεσιών.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Κοινωνικός Μετασχηματιστής</h4>
+                        <p>Συμβάλλει στην κοινωνική και οικονομική ανάπτυξη μέσω της δημιουργίας θέσεων εργασίας και καινοτομίας.</p>
+                    </div>
+                </div>
+                
+                <h3>Τύποι Επιχειρηματιών</h3>
+                <div class="entrepreneur-types">
+                    <div class="entrepreneur-type">
+                        <h4>Κλασικός Επιχειρηματίας</h4>
+                        <p>Ασχολείται με παραδοσιακές επιχειρηματικές δραστηριότητες, αναζητώντας κερδοσκοπικούς στόχους.</p>
+                    </div>
+                    <div class="entrepreneur-type">
+                        <h4>Καινοτόμος Επιχειρηματίας</h4>
+                        <p>Εισάγει νέες ιδέες, προϊόντα ή υπηρεσίες που μετασχηματίζουν την αγορά.</p>
+                    </div>
+                    <div class="entrepreneur-type">
+                        <h4>Κοινωνικός Επιχειρηματίας</h4>
+                        <p>Εστιάζει στην επίλυση κοινωνικών προβλημάτων με βιώσιμο τρόπο.</p>
+                    </div>
+                    <div class="entrepreneur-type">
+                        <h4>Εσωτερικός Επιχειρηματίας</h4>
+                        <p>Λειτουργεί εντός υφιστάμενης επιχείρησης, αναπτύσσοντας νέες ιδέες και προϊόντα.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <div></div>
+                <button class="btn" onclick="showPage(2)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 2: Επιχειρηματικό Σχέδιο και Ανάλυση -->
+        <div class="page" id="page2">
+            <h2>Σελίδα 2: Επιχειρηματικό Σχέδιο και Ανάλυση Κινδύνων</h2>
+            
+            <h3>Το Επιχειρηματικό Σχέδιο (Business Plan)</h3>
+            <p>Το επιχειρηματικό σχέδιο αποτελεί το οδικό χάρτη της επιχείρησης και περιλαμβάνει όλες τις πτυχές της επιχειρηματικής ιδέας, από τη σύνταξη μέχρι την υλοποίηση.</p>
+            
+            <div class="business-plan-elements">
+                <div class="plan-element">
+                    <h4>Εκτενής Περίληψη</h4>
+                    <p>Συνοπτική παρουσίαση ολόκληρου του σχεδίου (1-2 σελίδες) που προσελκύει το ενδιαφέρον επενδυτών.</p>
+                </div>
+                <div class="plan-element">
+                    <h4>Περιγραφή Επιχείρησης</h4>
+                    <p>Αναλυτική περιγραφή της επιχειρηματικής ιδέας, των στόχων και της φιλοσοφίας της επιχείρησης.</p>
+                </div>
+                <div class="plan-element">
+                    <h4>Ανάλυση Αγοράς</h4>
+                    <p>Μελέτη της αγοράς, των ανταγωνιστών, των τάσεων και των δυνατοτήτων ανάπτυξης.</p>
+                </div>
+                <div class="plan-element">
+                    <h4>Οργανωτική Δομή</h4>
+                    <p>Περιγραφή του οργανωτικού σχεδιασμού, των αρμοδιοτήτων και της δομής διοίκησης.</p>
+                </div>
+                <div class="plan-element">
+                    <h4>Προϊόντα/Υπηρεσίες</h4>
+                    <p>Λεπτομερής περιγραφή των προϊόντων ή υπηρεσιών, των ιδιαιτεροτήτων και των πλεονεκτημάτων τους.</p>
+                </div>
+                <div class="plan-element">
+                    <h4>Στρατηγική Μάρκετινγκ</h4>
+                    <p>Προσέγγιση της αγοράς, στρατηγική τιμολόγησης, προώθησης και διανομής.</p>
+                </div>
+                <div class="plan-element">
+                    <h4>Οικονομικό Σχέδιο</h4>
+                    <p>Προϋπολογισμοί, ροές εσόδων-εξόδων, αναμενόμενα κέρδη και οικονομικοί δείκτες.</p>
+                </div>
+                <div class="plan-element">
+                    <h4>Πλάνο Υλοποίησης</h4>
+                    <p>Χρονοδιάγραμμα υλοποίησης, κρίσιμα σημεία και μέτρα επιτυχίας.</p>
+                </div>
+            </div>
+            
+            <h3>Ανάλυση και Διαχείριση Κινδύνων</h3>
+            <div class="risk-matrix">
+                <div class="risk-category">
+                    <h4>Εσωτερικοί Κίνδυνοι</h4>
+                    <ul>
+                        <li><strong>Διοικητικοί:</strong> Αποτυχία διοίκησης, έλλειψη εμπειρίας</li>
+                        <li><strong>Λειτουργικοί:</strong> Προβλήματα παραγωγής, διαχείρισης ποιότητας</li>
+                        <li><strong>Οικονομικοί:</strong> Ανεπαρκές κεφάλαιο, διαχείριση ταμειακών ροών</li>
+                        <li><strong>Τεχνολογικοί:</strong> Αποσβεσμένος εξοπλισμός, τεχνολογική υστέρηση</li>
+                    </ul>
+                </div>
+                <div class="risk-category">
+                    <h4>Εξωτερικοί Κίνδυνοι</h4>
+                    <ul>
+                        <li><strong>Οικονομικοί:</strong> Οικονομικές κρίσεις, πληθωρισμός</li>
+                        <li><strong>Κανονιστικοί:</strong> Αλλαγές στη νομοθεσία, φορολογικό πλαίσιο</li>
+                        <li><strong>Αγορών:</strong> Αλλαγές στη ζήτηση, ανταγωνιστικές πρακτικές</li>
+                        <li><strong>Φυσικοί:</strong> Κλιματικές αλλαγές, φυσικές καταστροφές</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>Μελέτη Περίπτωσης: Επιτυχημένο Επιχειρηματικό Σχέδιο στον Αγροτικό Τομέα</h4>
+                <p>Η εταιρεία "Βιολογικοί Παράδεισοι" ξεκίνησε το 2015 με ένα ολοκληρωμένο επιχειρηματικό σχέδιο που περιελάμβανε:</p>
+                <ul>
+                    <li>Στρατηγική εστίαση σε βιολογικά προϊόντα υψηλής προστιθέμενης αξίας</li>
+                    <li>Συνεργασία με 50 μικρούς αγρότες σε ορεινές περιοχές</li>
+                    <li>Εξαγωγική στρατηγική προς χώρες της Βόρειας Ευρώπης</li>
+                    <li>Ψηφιακή πλατφόρμα για άμεση πώληση σε καταναλωτές</li>
+                </ul>
+                <p><strong>Αποτέλεσμα:</strong> Σε 5 χρόνια, η εταιρεία αυξήσε το κύκλο εργασιών από 100.000€ σε 1.2 εκατομμύρια ευρώ και δημιούργησε 25 νέες θέσεις εργασίας.</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(1)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(3)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 3: Διοίκηση και Marketing -->
+        <div class="page" id="page3">
+            <h2>Σελίδα 3: Διοίκηση και Marketing Επιχειρήσεων Αγροδιατροφικών Προϊόντων</h2>
+            
+            <h3>Ηγεσία και Διοίκηση στην Ποιότητα</h3>
+            <p>Η ηγεσία αποτελεί καθοριστικό παράγοντα για την επιτυχία μιας επιχείρησης αγροδιατροφικών προϊόντων. Οι ηγέτες οφείλουν να δημιουργούν ένα περιβάλλον που προωθεί την καινοτομία, την ποιότητα και τη συνεχή βελτίωση.</p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Αρχές Ηγεσίας στην Ποιότητα</h4>
+                    <ul>
+                        <li>Δέσμευση της διοίκησης για την ποιότητα</li>
+                        <li>Ευθυγράμμιση στρατηγικών και λειτουργικών στόχων</li>
+                        <li>Εμπλοκή και ενδυνάμωση του προσωπικού</li>
+                        <li>Συνεχής βελτίωση διαδικασιών</li>
+                        <li>Κατανοήσει και ικανοποίηση των αναγκών των πελατών</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Μύθοι για την Ηγεσία</h4>
+                    <ul>
+                        <li>Οι ηγέτες γεννιούνται, δεν γίνονται</li>
+                        <li>Η ηγεσία απαιτεί χαρισματική προσωπικότητα</li>
+                        <li>Οι ηγέτες πρέπει να είναι αδίστακτοι</li>
+                        <li>Η ηγεσία είναι ιεραρχική</li>
+                        <li>Η ηγεσία δεν μπορεί να διδαχθεί</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Στρατηγική Marketing για Αγροδιατροφικά Προϊόντα</h3>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🎯</span>
+                        <h4>Στρατηγική Στοχευμένης Αγοράς</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Ανάπτυξη προφίλ καταναλωτών</li>
+                            <li>Τμηματοποίηση αγοράς βάσει συμπεριφοράς και αναγκών</li>
+                            <li>Εξατομίκευση προσφορών προϊόντων</li>
+                            <li>Στρατηγική θέσης στην αγορά</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">📱</span>
+                        <h4>Ψηφιακό Marketing</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Αναπτυξη ιστότοπου και ηλεκτρονικού καταστήματος</li>
+                            <li>Δραστηριότητα στα social media</li>
+                            <li>Email marketing και newsletters</li>
+                            <li>SEO και online διαφήμιση</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🌍</span>
+                        <h4>Εξαγωγικό Marketing</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Έρευνα διεθνών αγορών</li>
+                            <li>Συμμετοχή σε διεθνή εμπορικά πανηγύρια</li>
+                            <li>Διεθνής διανομή και logistics</li>
+                            <li>Προσαρμογή προϊόντων σε διαφορετικές αγορές</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Μοντέλα Διοίκησης</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Μοντέλο Διοίκησης</th>
+                        <th>Χαρακτηριστικά</th>
+                        <th>Εφαρμογή στον Αγροδιατροφικό Τομέα</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Συμμετοχική Διοίκηση</strong></td>
+                        <td>Συμμετοχή εργαζομένων στην λήψη αποφάσεων</td>
+                        <td>Βελτίωση ποιότητας, αυξημένη δέσμευση προσωπικού</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Διοίκηση Βάσει Αποτελεσμάτων</strong></td>
+                        <td>Εστίαση στην επίτευξη συγκεκριμένων αποτελεσμάτων</td>
+                        <td>Αύξηση παραγωγικότητας, βελτίωση οικονομικών δεικτών</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Στρατηγική Διοίκηση</strong></td>
+                        <td>Ευθυγράμμιση λειτουργιών με στρατηγικούς στόχους</td>
+                        <td>Ανάπτυξη μακροπρόθεσμων πλεονεκτημάτων</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Διοίκηση Αλλαγής</strong></td>
+                        <td>Διαχείριση οργανωτικών αλλαγών</td>
+                        <td>Προσαρμογή σε νέες αγορές και τεχνολογίες</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(2)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(4)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 4: Καινοτομία και Εξωστρέφεια -->
+        <div class="page" id="page4">
+            <h2>Σελίδα 4: Καινοτομία και Εξωστρέφεια στον Αγροδιατροφικό Τομέα</h2>
+            
+            <h3>Μορφές Καινοτομίας στον Αγροδιατροφικό Τομέα</h3>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔬</span>
+                        <h4>Τεχνολογική Καινοτομία</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Αγροτική τεχνολογία (AgriTech)</li>
+                            <li>Βιοτεχνολογικές εφαρμογές</li>
+                            <li>Αυτοματοποίηση και ρομποτική</li>
+                            <li>Προηγμένα συστήματα άρδευσης</li>
+                            <li>Δορυφορική παρακολούθηση καλλιεργειών</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">📦</span>
+                        <h4>Καινοτομία Προϊόντων</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Λειτουργικά τρόφιμα</li>
+                            <li>Προϊόντα ευεξίας και wellness</li>
+                            <li>Βιολογικά και οργανικά προϊόντα</li>
+                            <li>Προϊόντα με πιστοποίηση προέλευσης</li>
+                            <li>Προσαρμοσμένα προϊόντα για ειδικές διατροφικές ανάγκες</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔄</span>
+                        <h4>Καινοτομία Διαδικασιών</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Βιοοικονομία και ανακύκλωση</li>
+                            <li>Αποδοτικές αλυσίδες εφοδιασμού</li>
+                            <li>Πράσινες τεχνολογίες παραγωγής</li>
+                            <li>Ψηφιοποίηση γεωργικών πρακτικών</li>
+                            <li>Συστήματα ποιότητας και ιχνηλασιμότητας</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Στρατηγική Εξωστρέφειας</h3>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Έρευνα Διεθνών Αγορών</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Προσαρμογή Προϊόντων</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Ανάπτυξη Διεθνούς Μάρκετινγκ</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Δικτύωση και Συνεργασίες</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Εκμετάλλευση Ευκαιριών</div>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>Μελέτη Περίπτωσης: Επιτυχημένη Εξαγωγική Στρατηγική</h4>
+                <p>Η εταιρεία "Ελληνική Γεύση" ανέπτυξε μια επιτυχημένη στρατηγική εξωστρέφειας που περιελάμβανε:</p>
+                <ul>
+                    <li>Συμμετοχή σε διεθνή εμπορικά πανηγύρια με υποστήριξη του ΕΛΚΕ</li>
+                    <li>Προσαρμογή συσκευασίας και ετικετών για διαφορετικές αγορές</li>
+                    <li>Συνεργασία με τοπικούς διανομείς σε Γερμανία και Σκανδιναβία</li>
+                    <li>Ανάπτυξη ψηφιακής πλατφόρμας για B2B πωλήσεις</li>
+                    <li>Χρήση ιστορίων πίσω από τα προϊόντα (storytelling) στο μάρκετινγκ</li>
+                </ul>
+                <p><strong>Αποτέλεσμα:</strong> Σε 3 χρόνια, οι εξαγωγές αυξήθηκαν από 15% στο 45% του συνολικού τζίρου.</p>
+            </div>
+            
+            <h3>Εμπόδια στην Επιχειρηματικότητα</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Οικονομικά Εμπόδια</h4>
+                    <ul>
+                        <li>Πρόσβαση σε χρηματοδότηση</li>
+                        <li>Υψηλό κόστος έναρξης</li>
+                        <li>Φορολογικό πλαίσιο</li>
+                        <li>Οικονομική αστάθεια</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Διοικητικά Εμπόδια</h4>
+                    <ul>
+                        <li>Γραφειοκρατία και ρυθμιστικό πλαίσιο</li>
+                        <li>Έλλειψη επιχειρηματικής εκπαίδευσης</li>
+                        <li>Περιορισμένη διοικητική εμπειρία</li>
+                        <li>Δυσκολία στην εύρεση qualified προσωπικού</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Αγοραίας Εμπόδια</h4>
+                    <ul>
+                        <li>Έντονος ανταγωνισμός</li>
+                        <li>Περιορισμένη πρόσβαση σε αγορές</li>
+                        <li>Αλλαγές στις προτιμήσεις καταναλωτών</li>
+                        <li>Πιέσεις τιμών από μεγάλες αλυσίδες</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(3)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(5)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 5: Ηθική και Βιώσιμη Ανάπτυξη -->
+        <div class="page" id="page5">
+            <h2>Σελίδα 5: Ηθική, Βιωσιμότητα και Μελλοντικές Τάσεις</h2>
+            
+            <h3>Ηθική και Δεοντολογία στην Επιχειρηματικότητα</h3>
+            <p>Η ηθική επιχειρηματική συμπεριφορά αποτελεί θεμελιώδη προϋπόθεση για τη μακροπρόθεσμη επιτυχία και τη δημιουργία αξίας. Στον αγροδιατροφικό τομέα, η ηθική ενσωματώνει αρχές που αφορούν:</p>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Ηθική απέναντι στους Καταναλωτές</h4>
+                    <ul>
+                        <li>Διαφάνεια στην πληροφόρηση</li>
+                        <li>Ασφάλεια και ποιότητα προϊόντων</li>
+                        <li>Δίκαιες πρακτικές τιμολόγησης</li>
+                        <li>Σεβασμός της προστασίας των δεδομένων</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Ηθική απέναντι στους Εργαζόμενους</h4>
+                    <ul>
+                        <li>Δίκαιες αμοιβές και συνθήκες εργασίας</li>
+                        <li>Ισότητα ευκαιριών</li>
+                        <li>Ασφάλεια και υγεία στον χώρο εργασίας</li>
+                        <li>Σεβασμός της ατομικότητας</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Ηθική απέναντι στο Περιβάλλον</h4>
+                    <ul>
+                        <li>Βιώσιμες πρακτικές παραγωγής</li>
+                        <li>Ελαχιστοποίηση περιβαλλοντικών επιπτώσεων</li>
+                        <li>Διατήρηση βιοποικιλότητας</li>
+                        <li>Αποτελεσματική διαχείριση αποβλήτων</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Ηθική απέναντι στην Κοινωνία</h4>
+                    <ul>
+                        <li>Συμμόρφωση με τους νόμους και κανονισμούς</li>
+                        <li>Κοινωνική ευθύνη επιχειρήσεων</li>
+                        <li>Συνεισφορά στην τοπική ανάπτυξη</li>
+                        <li>Διαφάνεια στις επιχειρηματικές πρακτικές</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Βιώσιμη Ανάπτυξη στον Αγροδιατροφικό Τομέα</h3>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🌱</span>
+                        <h4>Οικολογική Βιωσιμότητα</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Βιολογικές καλλιέργειες</li>
+                            <li>Διαχείριση υδάτινων πόρων</li>
+                            <li>Περιορισμός χρήσης χημικών</li>
+                            <li>Προστασία του εδάφους</li>
+                            <li>Μείωση αποτυπώματος άνθρακα</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🤝</span>
+                        <h4>Κοινωνική Βιωσιμότητα</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Δίκαιες σχέσεις με αγρότες</li>
+                            <li>Στήριξη τοπικών κοινοτήτων</li>
+                            <li>Δημιουργία θέσεων εργασίας</li>
+                            <li>Εκπαίδευση και ανάπτυξη δεξιοτήτων</li>
+                            <li>Προώθηση της αγροτικής κληρονομιάς</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">📈</span>
+                        <h4>Οικονομική Βιωσιμότητα</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Μακροπρόθεσμη κερδοφορία</li>
+                            <li>Επένδυση σε έρευνα και ανάπτυξη</li>
+                            <li>Διαφοροποίηση εσόδων</li>
+                            <li>Ανθεκτικότητα σε κρίσεις</li>
+                            <li>Βιώσιμο μοντέλο επιχειρηματικότητας</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Μελλοντικές Τάσεις στην Επιχειρηματικότητα Αγροδιατροφικών Προϊόντων</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Τεχνολογικές Τάσεις</h4>
+                    <ul>
+                        <li>Αγροτική τεχνολογία ακριβείας (Precision Agriculture)</li>
+                        <li>Τεχνητή νοημοσύνη στη γεωργία</li>
+                        <li>Αλυσίδα μπλοκ (Blockchain) για ιχνηλασιμότητα</li>
+                        <li>Δορυφορική παρακολούθηση και ανάλυση δεδομένων</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Καταναλωτικές Τάσεις</h4>
+                    <ul>
+                        <li>Αύξηση ζήτησης για βιολογικά και φυτικά προϊόντα</li>
+                        <li>Ενδιαφέρον για προϊόντα με ιστορία και προέλευση</li>
+                        <li>Προτίμηση σε βιώσιμες συσκευασίες</li>
+                        <li>Αναζήτηση προσωποποιημένων διατροφικών λύσεων</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Αγορών Τάσεις</h4>
+                    <ul>
+                        <li>Αύξηση του e-commerce για τρόφιμα</li>
+                        <li>Συνεργασίες αγροτών-καταναλωτών (community supported agriculture)</li>
+                        <li>Επέκταση των πλαισίων κυκλικής οικονομίας</li>
+                        <li>Ανάπτυξη εναλλακτικών μοντέλων διανομής</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="conclusion" style="margin-top: 2rem; padding: 1.5rem; background-color: #f0f7ff; border-radius: 8px;">
+                <h3>Συμπεράσματα</h3>
+                <p>Η επιχειρηματικότητα στον τομέα των αγροδιατροφικών προϊόντων βρίσκεται σε συνεχή εξέλιξη, με προοπτικές ανάπτυξης που βασίζονται στην καινοτομία, την εξωστρέφεια και τη βιωσιμότητα. Οι επιτυχημένοι επιχειρηματίες του μέλλοντος θα πρέπει να συνδυάζουν τεχνική γνώση με επιχειρηματική αντίληψη, να αξιοποιούν τις νέες τεχνολογίες και να υιοθετούν ηθικές και βιώσιμες πρακτικές.</p>
+                
+                <p>Η Ελλάδα, με τον πλούτο των φυσικών της πόρων και την ποικιλία των παραδοσιακών προϊόντων, διαθέτει σημαντικό δυναμικό για ανάπτυξη επιχειρηματικότητας στον αγροδιατροφικό τομέα, που μπορεί να συμβάλει στην οικονομική ανάπτυξη και στη δημιουργία βιώσιμων επιχειρηματικών μοντέλων.</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(4)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(1)">Αρχική Σελίδα</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Εκτεταμένη Διαδραστική Ανασκόπηση - Κεφάλαιο 9: Επιχειρηματικότητα με Καινοτομία και Εξωστρέφεια</p>
+        </footer>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
